@@ -1,4 +1,4 @@
-# Welcome to the apparatus wiki!
+# Welcome to the apparatus wiki 🎉!
 
 ## What is Apparatus?
 
@@ -12,3 +12,15 @@ A requirement to use ASTo is knowledge of the Apparatus framework. If you have t
 1. [ASTo: A Tool for Security Analysis of IoT Systems](http://www.panaousis.com/papers/mavropoulos2017asto.pdf)
 
 Some of the features of ASTo have not been published yet, but I will try to add them as documentation here.
+
+# The architecture of ASTo
+
+ASTo was designed with modularity and extendability in mind. Each script does a specific function.
+
+As with any electron application the first file that is being executed is the `main.js`. In the `main.js` load the `index.html` which functions as the home page of the app.
+
+## The `graphs` directory
+
+## The `style` directory
+
+## The `src` directory
