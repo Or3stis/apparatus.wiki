@@ -1,2 +1,6 @@
-[What is Apparatus?](https://github.com/Or3stis/apparatus/wiki#what-is-apparatus)
-[How can I use it?](https://github.com/Or3stis/apparatus/wiki#how-can-i-use-it)
+*. [What is Apparatus?](https://github.com/Or3stis/apparatus/wiki#what-is-apparatus)
+*. [How can I use it?](https://github.com/Or3stis/apparatus/wiki#how-can-i-use-it)
+*. [The architecture of ASTo](https://github.com/Or3stis/apparatus/wiki#the-architecture-of-asto)
+*. [The src directory](https://github.com/Or3stis/apparatus/wiki#the-src-directory)
+*. [The graphs directory](https://github.com/Or3stis/apparatus/wiki#the-graphs-directory)
+*. [The style directory](https://github.com/Or3stis/apparatus/wiki#the-style-directory)
