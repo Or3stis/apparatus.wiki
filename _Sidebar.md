@@ -1,0 +1,1 @@
+[What is Apparatus?](https://github.com/Or3stis/apparatus/wiki#what-is-apparatus)
