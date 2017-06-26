@@ -63,6 +63,6 @@ let cy = cytoscape({
 
 In the fourth line the `system.elements` extension points to the elements object in the rendered graph. That value must be consistent in both the `/src/app.js` and the loaded graph file. In your graphs, the `.elements` object stores all the information about the graph (nodes, edges, etc.)
 
-In the style field we import the stylistic choices of our graph. To make ASTo more modular, the graphs style configuration is store in the [style]() directory.
+In the style field we import the stylistic choices of our graph. To make ASTo more modular, the graphs style configuration is store in the [style](https://github.com/Or3stis/apparatus/wiki#the-style-directory) directory.
 
 ## The `style` directory
