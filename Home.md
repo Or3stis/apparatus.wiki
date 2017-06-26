@@ -51,7 +51,9 @@ Another thing you will notice is that there are some unique modules in each engi
 
 ## The `graphs` directory
 
-Here is the home of all of our graphs. ASTo can render graphs that stored as `.js` or `.json` files. If you check the `/src/app.js` file, you will the following code (it declares some information about the cytoscape instant):
+Here is the home of all of our graphs. ASTo can render graphs that stored as `.js` or `.json` files. ASTo has four different directories for storing graphs. One for each engineering phase.
+
+If you check the `/src/app.js` file, you will the following code (it declares some information about the cytoscape instant):
 ```
 let cy = cytoscape({
   container: document.getElementById('graph-container'),
@@ -63,6 +65,8 @@ let cy = cytoscape({
 
 In the fourth line the `system.elements` extension points to the elements object in the rendered graph. That value must be consistent in both the `/src/app.js` and the loaded graph file. In your graphs, the `.elements` object stores all the information about the graph (nodes, edges, etc.)
 
-In the style field we import the stylistic choices of our graph. To make ASTo more modular, the graphs style configuration is store in the [style](https://github.com/Or3stis/apparatus/wiki#the-style-directory) directory.
+In the style field we import the stylistic choices of our graph. To make ASTo more modular, the graphs style configuration is store in the [style](https://github.com/Or3stis/apparatus/wiki#the-style-directory) directory. A cool feature of the tool (and of course cytoscape.js) is when a graph instance is stored, we also store its style choices. If you want you to share the graph with your friends, there is nothing stopping you (besides changing the style field to `system.style`.
 
 ## The `style` directory
+
+The `style` is the home of UI configuration files. If you want to change something in the appearance of ASTo, this is the directory to do it.
