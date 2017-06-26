@@ -8,7 +8,7 @@ If you have a question that is not answered in the wiki, please make a pull requ
 
 Apparatus is a security framework to facilitate security analysis in IoT systems. To make the usage of the Apparatus framework easier the ASTo app was created (ASTo stands for Apparatus Software Tool).
 
-## How to edit a graph
+## How to use it
 
 A requirement to use ASTo is knowledge of the Apparatus framework. If you have the time and patience the best way to understand the framework is to read some research papers that were written about it. If not, you can always read this wiki. 
 
