@@ -4,3 +4,4 @@
 1. [The src directory](https://github.com/Or3stis/apparatus/wiki#the-src-directory)
 1. [The graphs directory](https://github.com/Or3stis/apparatus/wiki#the-graphs-directory)
 1. [The style directory](https://github.com/Or3stis/apparatus/wiki#the-style-directory)
+1. [How to edit a graph](https://github.com/Or3stis/apparatus/wiki#how-to-edit-a-graph)
