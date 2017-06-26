@@ -51,7 +51,7 @@ Another thing you will notice is that there are some unique modules in each engi
 
 ## The `graphs` directory
 
-Here is the home of your graphs. ASTo can render graphs that stored as `.js` or `.json` files. If you check the `/src/app.js` files on the line when the graph is declared, 
+Here is the home of all of our graphs. ASTo can render graphs that stored as `.js` or `.json` files. If you check the `/src/app.js` file, you will the following code (it declares some information about the cytoscape instant):
 ```
 let cy = cytoscape({
   container: document.getElementById('graph-container'),
@@ -61,6 +61,8 @@ let cy = cytoscape({
 })
 ```
 
-you will notice `.elements` extension. That points to the elements object in the rendered graph. That value must be consistent in both the `/src/app.js` and the loaded graph file.
+In the fourth line the `system.elements` extension points to the elements object in the rendered graph. That value must be consistent in both the `/src/app.js` and the loaded graph file. In your graphs, the `.elements` object stores all the information about the graph (nodes, edges, etc.)
+
+In the style field we import the stylistic choices of our graph. To make ASTo more modular, the graphs style configuration is store in the [style]() directory.
 
 ## The `style` directory
