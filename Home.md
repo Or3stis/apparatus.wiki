@@ -75,4 +75,4 @@ The `style` is the home of GUI configuration files. If you want to change someth
 
 Currently, you can add nodes to the graph using the `add component` button. You can also create edges between node by clicking on them and then either click the `connection` button or press the `meta + e` shortcut. When adding a node components, the attributes of the node concept based on the modeling language will be added as well. However, the values of the attributes will be empty. 
 
-Sadly 😞, you cannot edit the values directly on the graph. You have to open the graph file with a text editor and fill in the fields manually.
+Sadly 😞, you cannot edit the values directly with ASTo. You have to open the graph file with a text editor and fill in the fields manually.
