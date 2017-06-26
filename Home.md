@@ -10,7 +10,7 @@ Apparatus is a security framework to facilitate security analysis in IoT systems
 
 ## How can I use it?
 
-A requirement to use ASTo is knowledge of the Apparatus framework. If you have the time and patience the best way to understand the framework is to read some research papers that were written about it. If not, you can always read this wiki.
+A requirement to use ASTo is knowledge of the Apparatus framework. If you have the time and patience the best way to understand the framework is to read some research papers that were written about it. If not, you can always read this wiki. 
 
 1. [Apparatus: Reasoning About Security Requirements in the Internet of Things](http://link.springer.com/chapter/10.1007/978-3-319-39564-7_21)
 1. [ASTo: A Tool for Security Analysis of IoT Systems](http://www.panaousis.com/papers/mavropoulos2017asto.pdf)
@@ -53,7 +53,7 @@ Another thing you will notice is that there are some unique modules in each engi
 
 Here is the home of all of our graphs. ASTo can render graphs that stored as `.js` or `.json` files. ASTo has four different directories for storing graphs. One for each engineering phase.
 
-If you check the `/src/app.js` file, you will the following code (it declares some information about the cytoscape instant):
+If you check the `/src/app.js` file, you will the following code (it declares some information about the Cytoscape instant):
 ```
 let cy = cytoscape({
   container: document.getElementById('graph-container'),
@@ -65,8 +65,14 @@ let cy = cytoscape({
 
 In the fourth line the `system.elements` extension points to the elements object in the rendered graph. That value must be consistent in both the `/src/app.js` and the loaded graph file. In your graphs, the `.elements` object stores all the information about the graph (nodes, edges, etc.)
 
-In the style field we import the stylistic choices of our graph. To make ASTo more modular, the graphs style configuration is store in the [style](https://github.com/Or3stis/apparatus/wiki#the-style-directory) directory. A cool feature of the tool (and of course cytoscape.js) is when a graph instance is stored, we also store its style choices. If you want you to share the graph with your friends, there is nothing stopping you (besides changing the style field to `system.style`.
+In the style field, we import the stylistic choices of our graph. To make ASTo more modular, the graphs style configuration is stored in the [style](https://github.com/Or3stis/apparatus/wiki#the-style-directory) directory. A cool feature of the tool (and of course cytoscape.js) is when a graph instance is stored, we also store its style choices. If you want you to share the graph with your friends, there is nothing stopping you (besides changing the style field to `system.style`.
 
 ## The `style` directory
 
-The `style` is the home of UI configuration files. If you want to change something in the appearance of ASTo, this is the directory to do it.
+The `style` is the home of GUI configuration files. If you want to change something in the appearance of ASTo, this is the directory to do it. Currently, the configuration files are to the color options of the app. Once the development of the app is more stable, I will introduce some options to configure its elements. The `config.js` holds the color values of the GUI (in the future the values will be dynamically loaded in the CSS). The `graphConfig.js` stores the color values of the graph. The `graphConfig.js` is imported by the `graphStyle.js`. As you remember from before, Cytoscape uses the `graphStyle.js` to render the style of a graph. One of the 😎 features of Cytoscape is that we apply CSS rules to the graphs. We use different classes to style elements of the graph dynamically. The `graphStyle.style` object has some keys called selectors. Those are used as CSS classes. For example, the `selector: node` is used to apply CSS rules on the graph's nodes, while the `selector: .faded` is used to reduce the opacity of the graph's elements.
+
+## How to edit a graph
+
+Currently, you can add nodes to the graph using the `add component` button. You can also create edges between node by clicking on them and then either click the `connection` button or press the `meta + e` shortcut. When adding a node components, the attributes of the node concept based on the modeling language will be added as well. However, the values of the attributes will be empty. 
+
+Sadly 😞, you cannot edit the values directly on the graph. You have to open the graph file with a text editor and fill in the fields manually.
