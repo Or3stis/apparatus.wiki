@@ -14,6 +14,20 @@ A requirement to use ASTo is knowledge of the Apparatus framework. If you have t
 
 1. [Apparatus: Reasoning About Security Requirements in the Internet of Things](http://link.springer.com/chapter/10.1007/978-3-319-39564-7_21)
 1. [ASTo: A Tool for Security Analysis of IoT Systems](http://www.panaousis.com/papers/mavropoulos2017asto.pdf)
+1/ [A Conceptual Model to Support Security Analysis in the Internet of Things](https://www.panaousis.com/papers/mavropoulos2017conceptual.pdf)
+
+### Apparatus in a nutshell
+
+The Apparatus framework provides a modeling language and analysis procedures for IoT system during the following phases:
+
+1. design phase (model the idea of a system) [high-level concepts]
+1. design phase state chart (model the idea of a system different states)
+1. implementation phase (model the implemented system) [low-level concepts]
+1. implementation phase state chart (model the different states of a system)
+
+Each phase has different concepts and different rules on how those concepts interact with each other. The concepts of each phase are defined via UML diagrams called metamodels. The metamodels are translated into schemas that ASTo uses to validate modules. 
+
+TODO: add the metamodels of the language
 
 Some of the features of ASTo have not been published yet, but I will try to add them as documentation here.
 
@@ -23,14 +37,7 @@ ASTo was designed with modularity and extendability in mind. Each script does a 
 
 As with any Electron application, the first file that is being executed is the `main.js`. The `main.js` renders the `index.html` which functions as the home page of the app, so can then navigate to the different development phases.
 
-The Apparatus framework provides a modeling language and analysis procedures for the following phases:
-
-1. Design phase (high-level concepts, model the idea of an IoT system)
-2. Design state phase (statechart modeling of the different configurations of the system at the design level)
-3. Implementation phase (low-level concepts, model the implemented IoT system)
-4. Implementation state phase(statechart modeling of the different configurations of the system at the implementation level)
-
-Each phase has each own `.html` file where its graphical interface is declared.
+Each phase has its own `.html` file where its graphical interface is declared.
 
 1. Design phase -> `design.html`
 2. Design state phase -> `design-state.html`
@@ -39,9 +46,9 @@ Each phase has each own `.html` file where its graphical interface is declared.
 
 ## The `src` directory
 
-### Core modules (scripts)
+### Core modules
 
-The core modules are scripts that shared between the different engineering phases. The `/scr/app.js' is the main module of ASTo. Here we declare all our buttons event listeners along with the initial graph rendering rules. Each module function is pretty self-explanatory by the title of the module. However, if there is any confusion, each module has documentation inside its code.
+The core modules are scripts are that shared between the different engineering phases. The `/scr/app.js' is the main module of ASTo. In the `src/app.js` all the buttons, event listeners along with the initial graph rendering rules are declared. Each module function is pretty self-explanatory by the title of the module. However, if there is any confusion, each module has documentation inside its code.
 
 Inside the `/src` directory you will also notice separate directories for each engineering phase. This is where things start to get interesting 😏. 
 
@@ -77,4 +84,44 @@ To aid the speed of development any action can either be performed by pressing a
 
 Currently, you can add nodes to the graph using the `add component` button. You can also create edges between node by clicking on them and then either click the `connection` button or press the `meta + e` shortcut. When adding a node components, the attributes of the node concept based on the modeling language will be added as well. However, the values of the attributes will be empty. 
 
-To edit a node, you can right click on it and a form will be created. 
+To edit a node, you can right click on it and a form will be created. You can edit the attributes of the node directly.
+
+## Doing security analysis
+
+### Design phase (model the idea of a system)
+
+Types of Analysis
+* identify threats
+* identify assets
+* identify constraints
+* outward facing nodes
+* model social engineering attacks
+* develop high-level security policy
+* model access control tokens
+
+### Design phase state chart (model the idea of a system different states)
+
+Types of Analysis
+* model different configurations of a system based on detected events
+* identified events can be used as alerts in system monitoring applications
+
+### Implementation phase (model the implemented system)
+
+Types of Analysis
+* identify threats
+* identify vulnerabilities
+* identify assets
+* identify constraints
+* identify mechanisms
+* outward facing nodes
+* model social engineering attacks
+* develop low-level security policy
+* simulate penetration tests
+* model access control tokens
+
+### Implementation phase state chart (model the different states of a system)
+
+Types of Analysis
+* model different configurations of a system based on detected events
+* model different configurations of the system based on the used mechanisms
+* identified events can be used as alerts in system monitoring applications
