@@ -14,7 +14,7 @@ A requirement to use ASTo is knowledge of the Apparatus framework. If you have t
 
 1. [Apparatus: Reasoning About Security Requirements in the Internet of Things](http://link.springer.com/chapter/10.1007/978-3-319-39564-7_21)
 1. [ASTo: A Tool for Security Analysis of IoT Systems](http://www.panaousis.com/papers/mavropoulos2017asto.pdf)
-1/ [A Conceptual Model to Support Security Analysis in the Internet of Things](https://www.panaousis.com/papers/mavropoulos2017conceptual.pdf)
+1. [A Conceptual Model to Support Security Analysis in the Internet of Things](https://www.panaousis.com/papers/mavropoulos2017conceptual.pdf)
 
 ### Apparatus in a nutshell
 
