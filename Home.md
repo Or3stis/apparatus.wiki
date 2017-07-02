@@ -84,7 +84,9 @@ To aid the speed of development any action can either be performed by pressing a
 
 Currently, you can add nodes to the graph using the `add component` button. You can also create edges between node by clicking on them and then either click the `connection` button or press the `meta + e` shortcut. When adding a node components, the attributes of the node concept based on the modeling language will be added as well. However, the values of the attributes will be empty. 
 
-To edit a node, you can right click on it and a form will be created. You can edit the attributes of the node directly.
+To **edit a node**, you can right click on it and a form will be created. You can edit the attributes of the node directly.
+
+To **add an edge**, you need to click on the `sourceNode` first, then on the `targetNode` and then click the `connection` button. An edge with the corresponding relationship will be created. If the modeling language doesn't allow the connection between the nodes, an error will be displayed.
 
 ## Doing security analysis
 
