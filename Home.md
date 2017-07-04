@@ -41,20 +41,24 @@ Each phase has its own `.html` file where its graphical interface is declared.
 
 1. Design phase -> `design.html`
 2. Design state phase -> `design-state.html`
-3. Implementation state -> `implementation.html`
+3. Implementation phase -> `implementation.html`
 4. Implementation state phase -> `implementation-state.html`
 
 ## The `src` directory
 
-### Core modules
+Inside the `/src` directory you will also notice separate directories for each engineering phase. This is where things start to get interesting 😏. The `core` directory that all the global modules are stored, and one directory for each analysis phase (design, design-state, implementation, implementation-state supported by Apparatus.
 
-The core modules are scripts are that shared between the different engineering phases. The `/scr/app.js' is the main module of ASTo. In the `src/app.js` all the buttons, event listeners along with the initial graph rendering rules are declared. Each module function is pretty self-explanatory by the title of the module. However, if there is any confusion, each module has documentation inside its code.
-
-Inside the `/src` directory you will also notice separate directories for each engineering phase. This is where things start to get interesting 😏. 
+The `/scr/app.js' is the main module of ASTo. In the `src/app.js` the graphs is rendered and all the modules are imported. Inside the `app.js`, you will find a `test` button. Most of the time, there will be no code inside it. I mostly use to try new functions.
 
 Each phase is expressed by a different metamodel (predefined concepts). The metamodels have different concepts (and attributes) and rules (how concepts interact with other concepts). The rules and the concepts are defined in a schema file. The schema names follow a simple convention, `<phase>Schema.js`. If you need to validate a model you created you can click the `module validation` button. That button runs the `<phase>ModuleValidation.js` script of the phase you are currently analyzing. This is a manual process for now 😭, but I plan to have it run in the background.
 
 Another thing you will notice is that there are some unique modules in each engineering phase. Those modules are used for specific analysis that can only be done in that particular phase. For example in the `/implementation` you will find a script named `findVuln.js`. This script parses the attributes of the graph to create a list of keywords that can be used to search for known vulnerabilities in vulnerabilities databases.
+
+### `src/core` directory modules
+
+The core modules are scripts are that shared between the different engineering phases. Each module function is pretty self-explanatory by the title of the module. However, if there is any confusion, each module has documentation inside its code.
+
+The `/src/core/core.js` acts as the declaration module. Every other core module is imported by `core.js` and exported to the `/src/app.js`. 
 
 ## The `graphs` directory
 
