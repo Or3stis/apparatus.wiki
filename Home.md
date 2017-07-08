@@ -10,7 +10,7 @@ Apparatus is a security framework to facilitate security analysis in IoT systems
 
 ## How to use it
 
-A requirement to use ASTo is knowledge of the Apparatus framework. If you have the time and patience, the best way to understand the framework is to read some research papers that were written about it. However, you can always read this wiki. 
+A requirement to use ASTo is knowledge of the Apparatus framework. If you have the time and patience, the best way to understand the framework is to read some research papers that were written about it. However, you can always read this wiki.
 
 1. [Apparatus: Reasoning About Security Requirements in the Internet of Things](http://link.springer.com/chapter/10.1007/978-3-319-39564-7_21)
 1. [ASTo: A Tool for Security Analysis of IoT Systems](http://www.panaousis.com/papers/mavropoulos2017asto.pdf)
@@ -18,16 +18,16 @@ A requirement to use ASTo is knowledge of the Apparatus framework. If you have t
 
 ### Apparatus in a nutshell
 
-The Apparatus framework provides a modeling language and analysis procedures for an IoT system during the following phases:
+The Apparatus Framework provides a modeling language and analysis procedures for an IoT system during the following phases:
 
 1. design phase (model the idea of a system) [high-level concepts]
 1. design phase state (model the idea of a system different states)
 1. implementation phase (model the implemented system) [low-level concepts]
 1. implementation phase state (model the different states of a system)
 
-Each phase has different concepts and different rules on how those concepts interact with each other. The concepts of each phase are defined via UML diagrams called metamodels. The metamodels are translated into schemas that ASTo uses to validate modules.
+Each phase has different concepts and rules on how those concepts interact with each other. The concepts of each phase are defined via UML class diagrams that in turn define the metamodels of Apparatus. The metamodels are translated into schemas that ASTo uses to validate modules.
 
-The Apparatus framework uses a graph based front-end representation of models. We leverage powerful graph based algorithms for a variety of analysis tasks.
+The Apparatus Framework uses a graph-based front-end representation of models. We leverage powerful graph based algorithms for a variety of analysis tasks.
 
 TODO: add the metamodels of the language
 
@@ -35,9 +35,9 @@ Some of the features of ASTo have not been published yet, but I will try to add 
 
 # The architecture of ASTo
 
-ASTo was designed with modularity and extendability in mind. Each script does a specific function.
+ASTo was designed with modularity and extendability in mind. Each module performs a specific function.
 
-As with any Electron application, the first file that is being executed is the `main.js`. The `main.js` renders the `index.html` which functions as the home page of the app, so we can then navigate to the different development phases.
+As with any Electron application, the first file that is being executed is the `main.js`. The `main.js` renders the `index.html` which is used as the home page of the app, so we can navigate to the different development phases.
 
 Each phase has its own `.html` file where its graphical interface is declared.
 
@@ -50,51 +50,73 @@ Each phase has its own `.html` file where its graphical interface is declared.
 
 Inside the `/src` directory you will also notice separate directories for each engineering phase. This is where things start to get interesting 😏. The `core` directory holds all the global modules. The other directories hold the phase-specific modules for each analysis phase (design, design-state, implementation, implementation-state) supported by Apparatus.
 
-The `/scr/app.js' is the main module of ASTo. In the `src/app.js` the graphs is rendered and all the modules are imported. ASTo has a modular approach. You only see very little logic inside the `app.js`. The majority of the `app.js` code imports functions from external modules. Inside the `app.js`, you will spot a `test` button. Most of the time, there will be no code inside it. I mostly use it to try new functions.
+The `/scr/app.js` is the main module of ASTo. In the `/src/app.js` the graph is rendered and the required modules are imported. ASTo has a modular approach. You will see very little logic inside the `app.js`. The majority of the `app.js` code imports functions from external modules. Inside the `app.js`, you will spot a `test` button. Most of the time, there will be no code inside it. I mostly use it to try new functions.
 
-Each phase is expressed by a different metamodel (predefined concepts). The metamodels have different concepts (and attributes) and rules (how concepts interact with other concepts). The rules and the concepts are defined in a schema file. The schema names follow a simple convention, `<phase>Schema.js`. If you need to validate a model you created you can click the `module validation` button. That button runs the `<phase>ModuleValidation.js` script of the phase you are currently analyzing. This is a manual process for now 😭, but I plan to have it run in the background.
+The other function of the `/src/app.js` is to define the behavior of the app when the user interacts with the graph. There 3 types of direct interaction with the graph.
 
-Another thing you will notice is that there are some unique modules in each engineering phase. Those modules are used for specific analysis that can only be done in that particular phase. For example in the `/implementation` you will find a script named `findVuln.js`. This script parses the attributes of the graph to create a list of keywords that can be used to search for known vulnerabilities in vulnerabilities databases.
+1.  "tapping" on a node.
+1.  "tapping" on an edge.
+1.  "tapping" on the stage (background).
 
-### `src/core` directory modules
+To capture those events, we use the [cytoscape.js](http://js.cytoscape.org) `.on` method with the `tap` argument. In the ASTo's code, you will see:
 
-The core modules are scripts are that shared between the different engineering phases. Each module function is pretty self-explanatory by the title of the module. However, if there is any confusion, each module has documentation inside its code.
+```
+cy.on('tap', 'node', selection => {
+  // do stuff when tapping on node
+}
+```
 
-The `/src/core/core.js` acts as the declaration module. Every other core module is imported by `core.js` and exported to the `/src/app.js`. 
+As mentioned before, Apparatus supports analysis in several phases. Each phase is expressed by a different metamodel (predefined concepts). The metamodels have different concepts (and attributes) and rules (how concepts interact with other concepts). The rules and the concepts are defined in a schema file. The schema file names follow a simple convention, `<phase>Schema.js`. The schema files are used to validate user created models. If you need to validate a model you created you can click the `module validation` button. That button runs the `<phase>ModuleValidation.js` script of the phase you are currently analyzing. This is a manual process for now 😭. I plan to code it as a background process, once I figure a CPU friendly way to do it.
 
-## The `graphs` directory
+Another thing you will notice is that there are some unique modules in each engineering phase. Those modules are used for specific analysis function that can only be made in that particular phase. For example in the `/implementation` you will find a script named `findVuln.js`. This script parses the attributes of the graph to create a list of keywords that can be used to search for known vulnerabilities in vulnerabilities databases.
 
-Here is the home of all of our graphs. ASTo can render graphs that stored as `.js` or `.json` files. ASTo has four different directories for storing graphs. One for each engineering phase.
+### `/src/core` directory modules
+
+The core modules are scripts that are shared between the different engineering phases. Each module functionality is pretty self-explanatory by the title of the module. However, if there is any confusion, each module has documentation inside its code.
+
+The `/src/core/core.js` acts as the declaration module. Almost every other core module is imported by `core.js` and exported to the `/src/app.js`.
+
+#### `/src/core/design`
+
+#### `/src/core/design-state`
+
+#### `/src/core/implementation`
+
+#### `/src/core/implementation-state`
+
+## The `/graphs` directory
+
+Here is the home of all our graphs. ASTo can render graphs that stored as `.js` or `.json` files. ASTo has four different directories for storing graphs. One for each engineering phase.
 
 If you check the `/src/app.js` file, you will the following code (it declares some information about the Cytoscape instant):
 ```
 let cy = cytoscape({
   container: document.getElementById('graph-container'),
   autounselectify: true,
-  elements: system.elements,
+  elements: graphModel.elements, // .elements matches the .json object
   style: graphStyle.style
 })
 ```
 
 In the fourth line the `system.elements` extension points to the elements object in the rendered graph. That value must be consistent in both the `/src/app.js` and the loaded graph file. In your graphs, the `.elements` object stores all the information about the graph (nodes, edges, etc.)
 
-In the style field, we import the stylistic choices of our graph. To make ASTo more modular, the graphs style configuration is stored in the [style](https://github.com/Or3stis/apparatus/wiki#the-style-directory) directory. A cool feature of the tool (and of course cytoscape.js) is when a graph instance is stored, we also store its style choices. If you want you to share the graph with your friends, there is nothing stopping you (besides changing the style field to `system.style`.
+In the style field, we import the stylistic choices of our graph. To make ASTo more modular, the graphs style configuration is stored in the [style](https://github.com/Or3stis/apparatus/wiki#the-style-directory) directory. A cool feature of the tool (and of course cytoscape.js) is when a graph instance is stored, we also store its style choices. If you want you to share the graph with your friends, there is nothing stopping you (besides changing the style field to `graphStyle.style`.
 
 ## The `style` directory
 
-The `style` is the home of GUI configuration files. If you want to change something in the appearance of ASTo, this is the directory to do it. Currently, the configuration files are to the color options of the app. Once the development of the app is more stable, I will introduce some options to configure its elements. The `config.js` holds the color values of the GUI (in the future the values will be dynamically loaded in the CSS). The `graphConfig.js` stores the color values of the graph. The `graphConfig.js` is imported by the `graphStyle.js`. As you remember from before, Cytoscape uses the `graphStyle.js` to render the style of a graph. One of the 😎 features of Cytoscape is that we apply CSS rules to the graphs. We use different classes to style elements of the graph dynamically. The `graphStyle.style` object has some keys called selectors. Those are used as CSS classes. For example, the `selector: node` is used to apply CSS rules on the graph's nodes, while the `selector: .faded` is used to reduce the opacity of the graph's elements.
+The `style` is the home of GUI configuration files. If you want to change something in the appearance of ASTo, this is the directory to do it. Currently, the configuration files are to the color options of the app. Once the development of the app is more stable, I will introduce some options to configure its elements. The `config.js` holds the color values of the GUI (in the future the values will be dynamically loaded to the CSS as well) and the color values of the graph. `config.js` is imported by the `graphStyle.js`. As you remember from before, Cytoscape uses the `graphStyle.js` to render the style of a graph. One of the 😎 features of Cytoscape is that we apply CSS rules to the graphs. We use different classes to style elements of the graph dynamically. The `graphStyle.style` object has some keys called 'selectors'. Those are used as CSS classes. For example, the `selector: node` is used to apply CSS rules on the graph's nodes, while the `selector: .faded` is used to reduce the opacity of the graph's elements.
 
 ## How to edit a graph
 
 To aid the speed of development any action can either be performed by pressing a button or by a hotkey. Once the application is more mature I will focus on more user-friendly behavior and features.
 
-Currently, you can add nodes to the graph using the `add component` button. You can also create edges between node by clicking on them and then either click the `connection` button or press the `meta + e` shortcut. When adding a node components, the attributes of the node concept based on the modeling language will be added as well. However, the values of the attributes will be empty. 
+Currently, you can add nodes to the graph using the `add component` button.
 
-To **edit a node**, you can right click on it and a form will be created. You can edit the attributes of the node directly.
+To **edit a node**, you can right click on it and a form will be created. When adding a node components, the attributes of the node concept based on the modeling language will be added as well. However, the values of the attributes will be empty.
 
-To **add an edge**, you need to click on the `sourceNode` first, then on the `targetNode` and then click the `connection` button. An edge with the corresponding relationship will be created. If the modeling language doesn't allow the connection between the nodes, an error will be displayed.
+To **add an edge**, you need to click on the _source_ node first, then on the _target_ node and then click the `connection` button. An edge with the corresponding relationship will be created. If the modeling language doesn't allow the connection between the nodes, an error will be displayed.
 
-## Doing security analysis
+## Performing security analysis
 
 ### Design phase (model the idea of a system)
 
@@ -133,4 +155,3 @@ Types of Analysis
 * model different configurations of a system based on detected events
 * model different configurations of the system based on the used mechanisms
 * identified events can be used as alerts in system monitoring applications
-
