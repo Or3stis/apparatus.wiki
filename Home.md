@@ -10,7 +10,7 @@ Apparatus is a security framework to facilitate security analysis in IoT systems
 
 ## How to use it
 
-A requirement to use ASTo is knowledge of the Apparatus framework. If you have the time and patience the best way to understand the framework is to read some research papers that were written about it. If not, you can always read this wiki. 
+A requirement to use ASTo is knowledge of the Apparatus framework. If you have the time and patience, the best way to understand the framework is to read some research papers that were written about it. However, you can always read this wiki. 
 
 1. [Apparatus: Reasoning About Security Requirements in the Internet of Things](http://link.springer.com/chapter/10.1007/978-3-319-39564-7_21)
 1. [ASTo: A Tool for Security Analysis of IoT Systems](http://www.panaousis.com/papers/mavropoulos2017asto.pdf)
@@ -18,14 +18,16 @@ A requirement to use ASTo is knowledge of the Apparatus framework. If you have t
 
 ### Apparatus in a nutshell
 
-The Apparatus framework provides a modeling language and analysis procedures for IoT system during the following phases:
+The Apparatus framework provides a modeling language and analysis procedures for an IoT system during the following phases:
 
 1. design phase (model the idea of a system) [high-level concepts]
-1. design phase state chart (model the idea of a system different states)
+1. design phase state (model the idea of a system different states)
 1. implementation phase (model the implemented system) [low-level concepts]
-1. implementation phase state chart (model the different states of a system)
+1. implementation phase state (model the different states of a system)
 
-Each phase has different concepts and different rules on how those concepts interact with each other. The concepts of each phase are defined via UML diagrams called metamodels. The metamodels are translated into schemas that ASTo uses to validate modules. 
+Each phase has different concepts and different rules on how those concepts interact with each other. The concepts of each phase are defined via UML diagrams called metamodels. The metamodels are translated into schemas that ASTo uses to validate modules.
+
+The Apparatus framework uses a graph based front-end representation of models. We leverage powerful graph based algorithms for a variety of analysis tasks.
 
 TODO: add the metamodels of the language
 
@@ -35,7 +37,7 @@ Some of the features of ASTo have not been published yet, but I will try to add 
 
 ASTo was designed with modularity and extendability in mind. Each script does a specific function.
 
-As with any Electron application, the first file that is being executed is the `main.js`. The `main.js` renders the `index.html` which functions as the home page of the app, so can then navigate to the different development phases.
+As with any Electron application, the first file that is being executed is the `main.js`. The `main.js` renders the `index.html` which functions as the home page of the app, so we can then navigate to the different development phases.
 
 Each phase has its own `.html` file where its graphical interface is declared.
 
@@ -46,9 +48,9 @@ Each phase has its own `.html` file where its graphical interface is declared.
 
 ## The `src` directory
 
-Inside the `/src` directory you will also notice separate directories for each engineering phase. This is where things start to get interesting 😏. The `core` directory that all the global modules are stored, and one directory for each analysis phase (design, design-state, implementation, implementation-state supported by Apparatus.
+Inside the `/src` directory you will also notice separate directories for each engineering phase. This is where things start to get interesting 😏. The `core` directory holds all the global modules. The other directories hold the phase-specific modules for each analysis phase (design, design-state, implementation, implementation-state) supported by Apparatus.
 
-The `/scr/app.js' is the main module of ASTo. In the `src/app.js` the graphs is rendered and all the modules are imported. Inside the `app.js`, you will find a `test` button. Most of the time, there will be no code inside it. I mostly use to try new functions.
+The `/scr/app.js' is the main module of ASTo. In the `src/app.js` the graphs is rendered and all the modules are imported. ASTo has a modular approach. You only see very little logic inside the `app.js`. The majority of the `app.js` code imports functions from external modules. Inside the `app.js`, you will spot a `test` button. Most of the time, there will be no code inside it. I mostly use it to try new functions.
 
 Each phase is expressed by a different metamodel (predefined concepts). The metamodels have different concepts (and attributes) and rules (how concepts interact with other concepts). The rules and the concepts are defined in a schema file. The schema names follow a simple convention, `<phase>Schema.js`. If you need to validate a model you created you can click the `module validation` button. That button runs the `<phase>ModuleValidation.js` script of the phase you are currently analyzing. This is a manual process for now 😭, but I plan to have it run in the background.
 
@@ -105,7 +107,7 @@ Types of Analysis
 * develop high-level security policy
 * model access control tokens
 
-### Design phase state chart (model the idea of a system different states)
+### Design phase state (model the idea of a system different states)
 
 Types of Analysis
 * model different configurations of a system based on detected events
@@ -125,9 +127,10 @@ Types of Analysis
 * simulate penetration tests
 * model access control tokens
 
-### Implementation phase state chart (model the different states of a system)
+### Implementation phase state (model the different states of a system)
 
 Types of Analysis
 * model different configurations of a system based on detected events
 * model different configurations of the system based on the used mechanisms
 * identified events can be used as alerts in system monitoring applications
+
