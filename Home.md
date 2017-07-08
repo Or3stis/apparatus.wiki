@@ -10,7 +10,7 @@ Apparatus is a security framework to facilitate security analysis in IoT systems
 
 ## How to use it
 
-A requirement to use ASTo is knowledge of the Apparatus framework. If you have the time and patience, the best way to understand the framework is to read some research papers that were written about it. However, you can always read this wiki. 
+A requirement to use ASTo is knowledge of the Apparatus framework. If you have the time and patience, the best way to understand the framework is to read some research papers that were written about it. However, you can always read this wiki.
 
 1. [Apparatus: Reasoning About Security Requirements in the Internet of Things](http://link.springer.com/chapter/10.1007/978-3-319-39564-7_21)
 1. [ASTo: A Tool for Security Analysis of IoT Systems](http://www.panaousis.com/papers/mavropoulos2017asto.pdf)
@@ -50,7 +50,7 @@ Each phase has its own `.html` file where its graphical interface is declared.
 
 Inside the `/src` directory you will also notice separate directories for each engineering phase. This is where things start to get interesting 😏. The `core` directory holds all the global modules. The other directories hold the phase-specific modules for each analysis phase (design, design-state, implementation, implementation-state) supported by Apparatus.
 
-The `/scr/app.js' is the main module of ASTo. In the `src/app.js` the graphs is rendered and all the modules are imported. ASTo has a modular approach. You only see very little logic inside the `app.js`. The majority of the `app.js` code imports functions from external modules. Inside the `app.js`, you will spot a `test` button. Most of the time, there will be no code inside it. I mostly use it to try new functions.
+The `/scr/app.js` is the main module of ASTo. In the `src/app.js` the graphs is rendered and all the modules are imported. ASTo has a modular approach. You only see very little logic inside the `app.js`. The majority of the `app.js` code imports functions from external modules. Inside the `app.js`, you will spot a `test` button. Most of the time, there will be no code inside it. I mostly use it to try new functions.
 
 Each phase is expressed by a different metamodel (predefined concepts). The metamodels have different concepts (and attributes) and rules (how concepts interact with other concepts). The rules and the concepts are defined in a schema file. The schema names follow a simple convention, `<phase>Schema.js`. If you need to validate a model you created you can click the `module validation` button. That button runs the `<phase>ModuleValidation.js` script of the phase you are currently analyzing. This is a manual process for now 😭, but I plan to have it run in the background.
 
@@ -60,7 +60,7 @@ Another thing you will notice is that there are some unique modules in each engi
 
 The core modules are scripts are that shared between the different engineering phases. Each module function is pretty self-explanatory by the title of the module. However, if there is any confusion, each module has documentation inside its code.
 
-The `/src/core/core.js` acts as the declaration module. Every other core module is imported by `core.js` and exported to the `/src/app.js`. 
+The `/src/core/core.js` acts as the declaration module. Every other core module is imported by `core.js` and exported to the `/src/app.js`.
 
 ## The `graphs` directory
 
@@ -88,7 +88,7 @@ The `style` is the home of GUI configuration files. If you want to change someth
 
 To aid the speed of development any action can either be performed by pressing a button or by a hotkey. Once the application is more mature I will focus on more user-friendly behavior and features.
 
-Currently, you can add nodes to the graph using the `add component` button. You can also create edges between node by clicking on them and then either click the `connection` button or press the `meta + e` shortcut. When adding a node components, the attributes of the node concept based on the modeling language will be added as well. However, the values of the attributes will be empty. 
+Currently, you can add nodes to the graph using the `add component` button. You can also create edges between node by clicking on them and then either click the `connection` button or press the `meta + e` shortcut. When adding a node components, the attributes of the node concept based on the modeling language will be added as well. However, the values of the attributes will be empty.
 
 To **edit a node**, you can right click on it and a form will be created. You can edit the attributes of the node directly.
 
@@ -133,4 +133,3 @@ Types of Analysis
 * model different configurations of a system based on detected events
 * model different configurations of the system based on the used mechanisms
 * identified events can be used as alerts in system monitoring applications
-
