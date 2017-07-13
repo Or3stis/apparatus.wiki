@@ -100,11 +100,11 @@ let cy = cytoscape({
 
 In the fourth line the `system.elements` extension points to the elements object in the rendered graph. That value must be consistent in both the `/src/app.js` and the loaded graph file. In your graphs, the `.elements` object stores all the information about the graph (nodes, edges, etc.)
 
-In the style field, we import the stylistic choices of our graph. To make ASTo more modular, the graphs style configuration is stored in the [style](https://github.com/Or3stis/apparatus/wiki#the-style-directory) directory. A cool feature of the tool (and of course cytoscape.js) is when a graph instance is stored, we also store its style choices. If you want you to share the graph with your friends, there is nothing stopping you (besides changing the style field to `graphStyle.style`.
+In the style field, we import the stylistic choices of our graph. To make ASTo more modular, the graphs style configuration is stored in the [config](https://github.com/Or3stis/apparatus/wiki#the-config-directory) directory. A cool feature of the tool (and of course cytoscape.js) is when a graph instance is stored, we also store its style choices. If you want you to share the graph with your friends, there is nothing stopping you (besides changing the style field to `graphStyle.style`.
 
-## The `style` directory
+## The `config` directory
 
-The `style` is the home of GUI configuration files. If you want to change something in the appearance of ASTo, this is the directory to do it. Currently, the configuration files are to the color options of the app. Once the development of the app is more stable, I will introduce some options to configure its elements. The `config.js` holds the color values of the GUI (in the future the values will be dynamically loaded to the CSS as well) and the color values of the graph. `config.js` is imported by the `graphStyle.js`. As you remember from before, Cytoscape uses the `graphStyle.js` to render the style of a graph. One of the 😎 features of Cytoscape is that we apply CSS rules to the graphs. We use different classes to style elements of the graph dynamically. The `graphStyle.style` object has some keys called 'selectors'. Those are used as CSS classes. For example, the `selector: node` is used to apply CSS rules on the graph's nodes, while the `selector: .faded` is used to reduce the opacity of the graph's elements.
+The `config` is the home of GUI configuration files. If you want to change something in the appearance of ASTo, this is the directory to do it. Currently, the configuration files are to the color options of the app. Once the development of the app is more stable, I will introduce some options to configure its elements. The `config.js` holds the color values of the GUI (in the future the values will be dynamically loaded to the CSS as well) and the color values of the graph. `config.js` is imported by the `graphStyle.js`. As you remember from before, Cytoscape uses the `graphStyle.js` to render the style of a graph. One of the 😎 features of Cytoscape is that we apply CSS rules to the graphs. We use different classes to style elements of the graph dynamically. The `graphStyle.style` object has some keys called 'selectors'. Those are used as CSS classes. For example, the `selector: node` is used to apply CSS rules on the graph's nodes, while the `selector: .faded` is used to reduce the opacity of the graph's elements.
 
 ## How to edit a graph
 
@@ -117,6 +117,14 @@ To **edit a node**, you can right click on it and a form will be created. When a
 To **add an edge**, you need to click on the _source_ node first, then on the _target_ node and then click the `connection` button. An edge with the corresponding relationship will be created. If the modeling language doesn't allow the connection between the nodes, an error will be displayed.
 
 ## Performing security analysis
+
+### Using the console
+
+ASTo has a command line console available on the bottom right corner of the app. The console was implemented to enable a text based interface to the models. You gain focus on the console by pressing the keybinding <meta> + l. If you type `help` or `options`, it will display a list of keywords that can be used.
+
+Currently the function of the console is somewhat limited, but more features will be added.
+
+The most important feature of the console is the search function. You can type any keyword that is included in the model, and the corresponding nodes will be highlighted. For example if you type `device`, all the nodes that have the keyword 'device' will be highlighted. You can search both the attributes of the nodes, and their key values.
 
 ### Design phase (model the idea of a system)
 
