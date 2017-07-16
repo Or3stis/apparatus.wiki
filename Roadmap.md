@@ -1,1 +1,73 @@
-ASTo - Roadmap
+#ASTo - Roadmap
+
+## Before alpha release
+
+Improvements on the functionality of the tool.
+
+- [x] add search form that will replace the filter buttons
+- [x] need to put an add node option
+- [x] add a right click option to the nodes
+- [x] add form when right clicking a node to add an edge to another
+- [x] finish the validation module
+- [x] add selection to add new nodes
+- [x] add vulnerability to network connection
+- [x] Make edge only to valid connections. Check source if valid to target.
+- [x] Add more info in the label. Make a toggle button
+- [x] move the edges functions into models
+- [x] Change property to objective
+- [x] Change the opacity of the buttons
+- [x] remove edges
+- [x] reset filters
+- [x] Change the em to px
+- [x] dynamically edit nodes
+- [x] Show the selected edge or remove selection when clicking on something else
+- [x] edges should not connect the same node
+- [x] make live validation on the new edges. Do not allow edges to connect to wrong nodes
+- [x] remove text selection when double clicking the graph
+- [x] fix the flex option in css, the first element does not have the whole height of the window
+- [x] add command console
+- [x] search attributes from the command console
+- [x] add hotkeys (backspace, cmd + e to add edge)
+- [x] add more filtering options
+- [x] add flags
+- [x] fix the overlay of the information bubble
+- [x] add graph setting to the config file
+- [x] fix the undo
+- [x] load/open function
+- [ ] option to restore original config file
+- [ ] security assistant
+- [x] make the metamodels into a module object
+- [x] add total number of nodes
+- [x] add individual  number of nodes
+- [x] add different background in the graph
+- [ ] vulnerability identification from cve database
+- [x] change console color on focus
+- [x] save file in every action
+- [x] add nodes using a template
+- [x] add design statecharts
+- [x] add implementation statecharts
+- [ ] add help window with metamodels
+- [x] add `clear` command in keyboard.js
+- [ ] add analysis option when clicking a node (highlight, delete)
+- [x] focus on node edit form
+- [x] show/hide labels
+- [x] add specific types of edges
+- [x] disallow wrong edges
+- [x] change between the phases
+- [ ] better file save functionality
+- [x] fix keybinding as external module
+- [ ] generate report
+- [ ] smart placement when adding new nodes
+- [x] load is not working
+- [x] button to show node id
+- [x] choose pattern keywords
+- [x] Filter by concept
+- [x] change buttons to icons
+- [x] move total inside the graph
+- [ ] save hotkey
+- [ ] add edge hotkey
+- [ ] improve output on Overview.js
+
+## alpha release
+
+- [ ] move to a single page architecture
