@@ -50,9 +50,13 @@ Each phase has its own `.html` file where its graphical interface is declared.
 
 Inside the `/src` directory you will also notice separate directories for each engineering phase. This is where things start to get interesting 😏. The `core` directory holds all the global modules. The other directories hold the phase-specific modules for each analysis phase (design, design-state, implementation, implementation-state) supported by Apparatus.
 
-The `/scr/app.js` is the main module of ASTo. In the `/src/app.js` the graph is rendered and the required modules are imported. ASTo has a modular approach. You will see very little logic inside the `app.js`. The majority of the `app.js` code imports functions from external modules. Inside the `app.js`, you will spot a `test` button. Most of the time, there will be no code inside it. I mostly use it to try new functions.
+The `/scr/app.js` is the main module of ASTo. ASTo has a modular approach. You will see very little logic inside the `app.js`. The majority of the app's logic is imported from external modules in the `initialize.js`.
 
-The other function of the `/src/app.js` is to define the behavior of the app when the user interacts with the graph. There 3 types of direct interaction with the graph.
+`initialize.js` is responsible for importing the logic of the app from the other modules.
+
+Inside the `initialize.js`, you will spot a `test` button. Most of the time, there will be no code inside it. I mostly use it to try new functions.
+
+The other function of the `/src/initialize.js` is to define the behavior of the app when the user interacts with the graph. There 3 types of direct interaction with the graph.
 
 1.  "tapping" on a node.
 1.  "tapping" on an edge.
@@ -102,7 +106,7 @@ In the fourth line the `system.elements` extension points to the elements object
 
 In the style field, we import the stylistic choices of our graph. To make ASTo more modular, the graphs style configuration is stored in the [config](https://github.com/Or3stis/apparatus/wiki#the-config-directory) directory. A cool feature of the tool (and of course cytoscape.js) is when a graph instance is stored, we also store its style choices. If you want you to share the graph with your friends, there is nothing stopping you (besides changing the style field to `graphStyle.style`.
 
-## The `config` directory
+## The `/config` directory
 
 The `config` is the home of GUI configuration files. If you want to change something in the appearance of ASTo, this is the directory to do it. Currently, the configuration files are to the color options of the app. Once the development of the app is more stable, I will introduce some options to configure its elements. The `config.js` holds the color values of the GUI (in the future the values will be dynamically loaded to the CSS as well) and the color values of the graph. `config.js` is imported by the `graphStyle.js`. As you remember from before, Cytoscape uses the `graphStyle.js` to render the style of a graph. One of the 😎 features of Cytoscape is that we apply CSS rules to the graphs. We use different classes to style elements of the graph dynamically. The `graphStyle.style` object has some keys called 'selectors'. Those are used as CSS classes. For example, the `selector: node` is used to apply CSS rules on the graph's nodes, while the `selector: .faded` is used to reduce the opacity of the graph's elements.
 
@@ -163,3 +167,8 @@ Types of Analysis
 * model different configurations of a system based on detected events
 * model different configurations of the system based on the used mechanisms
 * identified events can be used as alerts in system monitoring applications
+
+## Debugging ASTo
+
+The default behavior of the app (asking to load graphs) can be annoying
+when developing new features. To prevent that, you can uncomment the designated code inside the `/src/app.js` and comment everything above it. This disables the default behavior and instead loads a hard coded graph every time you reload the app.
