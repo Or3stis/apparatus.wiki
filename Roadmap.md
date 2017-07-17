@@ -67,7 +67,7 @@ Improvements on the functionality of the tool.
 - [ ] save hotkey
 - [ ] add edge hotkey
 - [x] improve output on Overview.js
-- [ ] option for new file
+- [x] option for new file
 - [ ] different layout options
 
 ## alpha release
