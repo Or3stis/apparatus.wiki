@@ -64,7 +64,7 @@ Improvements on the functionality of the tool.
 - [x] Filter by concept
 - [x] change buttons to icons
 - [x] move total inside the graph
-- [ ] save hotkey
+- [x] save as hotkey
 - [ ] add edge hotkey
 - [x] improve output on Overview.js
 - [x] option for new file
