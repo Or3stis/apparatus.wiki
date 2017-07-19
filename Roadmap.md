@@ -69,6 +69,7 @@ Improvements on the functionality of the tool.
 - [x] improve output on Overview.js
 - [x] option for new file
 - [x] different layout options
+- [x] cross-platform keybindings
 
 ## alpha release
 
