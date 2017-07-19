@@ -70,6 +70,7 @@ Improvements on the functionality of the tool.
 - [x] option for new file
 - [x] different layout options
 - [x] cross-platform keybindings
+- [x] highlight target node selection 
 
 ## alpha release
 
