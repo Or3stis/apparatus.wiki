@@ -58,6 +58,7 @@ Improvements on the functionality of the tool.
 - [x] fix keybinding as external module
 - [ ] generate report
 - [ ] smart placement when adding new nodes
+- [ ] import from pcap-ng files
 - [x] load is not working
 - [x] button to show node id
 - [x] choose pattern keywords
@@ -70,7 +71,8 @@ Improvements on the functionality of the tool.
 - [x] option for new file
 - [x] different layout options
 - [x] cross-platform keybindings
-- [x] highlight target node selection 
+- [x] highlight target node selection
+- [ ] remove node position when adding a node
 
 ## alpha release
 
