@@ -122,7 +122,7 @@ To **add an edge**, you need to click on the _source_ node first, then on the _t
 
 ## Generate graphs from `pcapng` files [Experimental feature]
 
-ASTo can generate graphs using `pcapng` files as an input. This option is only available from the implementation phase menu. t uses `tcpdump` to create a `txt` with the current timestamp and then uses the `txt` to create the `js` file of the graph. The `txt` file is created for debugging purposes and will be deprecated in later commits. Tcpdump is installed by default on Unix based systems. If `tcpdump` is not installed in your system, you will get an error message.
+ASTo can generate graphs using `pcapng` files as an input. This option is only available from the implementation phase menu. t uses `tcpdump` to create a `txt` with the current timestamp and then uses the `txt` to create the `js` file of the graph. The `txt` file is created for debugging purposes and will be deprecated in later commits. The generated files are stored in the `graphs/implementation` directory. Tcpdump is installed by default on Unix based systems. If `tcpdump` is not installed in your system, you will get an error message.
 
 This feature is still experimental and has some issues.
 
