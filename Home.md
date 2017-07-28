@@ -10,7 +10,7 @@ Apparatus is a security framework to facilitate security analysis in IoT systems
 
 ## How to use it
 
-A requirement to use ASTo is knowledge of the Apparatus framework. If you have the time and patience, the best way to understand the framework is to read some research papers that were written about it. However, you can always read this wiki.
+A requirement to use ASTo is familiarity with the Apparatus framework. If you have the time and patience, the best way to understand the framework is to read some research papers that were written about it. However, you can always read this wiki.
 
 1. [Apparatus: Reasoning About Security Requirements in the Internet of Things](http://link.springer.com/chapter/10.1007/978-3-319-39564-7_21)
 1. [ASTo: A Tool for Security Analysis of IoT Systems](http://www.panaousis.com/papers/mavropoulos2017asto.pdf)
@@ -120,15 +120,24 @@ To **edit a node**, you can right click on it and a form will be created. When a
 
 To **add an edge**, you need to click on the _source_ node first, then on the _target_ node and then click the `connection` button. An edge with the corresponding relationship will be created. If the modeling language doesn't allow the connection between the nodes, an error will be displayed.
 
+## Generate graphs from `pcapng` files [Experimental feature]
+
+ASTo can generate graphs using `pcapng` files as an input. This option is only available from the implementation phase menu. t uses `tcpdump` to create a `txt` with the current timestamp and then uses the `txt` to create the `js` file of the graph. The `txt` file is created for debugging purposes and will be deprecated in later commits. Tcpdump is installed by default on Unix based systems. If `tcpdump` is not installed in your system, you will get an error message.
+
+This feature is still experimental and has some issues.
+
+1. Depending on the `pcapng` file, the rendered graph might have some duplicate network connections. This is because the `txt` file holds information from incoming and outgoing traffic. That means that a source node will send data to a target node and the target node will send data back to the source node. That results in having the same connection twice but with opposing origins, something like this: `src -> trg` and `trg -> src`. I have some filtering mechanisms to prevent the duplicates but they are not perfect.
+1. IPs that have more than one services running are rendered as separate nodes instead of a single node. That may be useful for some use case but is not compliant with the Apparatus framework. Apparatus uses the concept of 'application' to express services and software running on a device. The aim is to render every detected IP a device node and their services as application nodes.
+
 ## Performing security analysis
 
 ### Using the console
 
 ASTo has a command line console available on the bottom right corner of the app. The console was implemented to enable a text based interface to the models. You gain focus on the console by pressing the keybinding <meta> + l. If you type `help` or `options`, it will display a list of keywords that can be used.
 
-Currently the function of the console is somewhat limited, but more features will be added.
+Currently, the function of the console is somewhat limited, but more features will be added.
 
-The most important feature of the console is the search function. You can type any keyword that is included in the model, and the corresponding nodes will be highlighted. For example if you type `device`, all the nodes that have the keyword 'device' will be highlighted. You can search both the attributes of the nodes, and their key values.
+The most important feature of the console is the search function. You can type any keyword that is included in the model, and the corresponding nodes will be highlighted. For example, if you type `device`, all the nodes that have the keyword 'device' will be highlighted. You can search both the attributes of the nodes and their key values.
 
 ### Design phase (model the idea of a system)
 
