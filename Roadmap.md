@@ -78,6 +78,7 @@ Improvements on the functionality of the tool.
 - [] loading indicator when running pcapng import
 - [] add common port services when creating application concepts with pcapng
   import
+- [] check if device IP exists when creating devices nodes with pcapng import
 
 ## alpha release
 
