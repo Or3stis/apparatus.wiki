@@ -110,23 +110,36 @@ In the style field, we import the stylistic choices of our graph. To make ASTo m
 
 The `config` is the home of GUI configuration files. If you want to change something in the appearance of ASTo, this is the directory to do it. Currently, the configuration files are to the color options of the app. Once the development of the app is more stable, I will introduce some options to configure its elements. The `config.js` holds the color values of the GUI (in the future the values will be dynamically loaded to the CSS as well) and the color values of the graph. `config.js` is imported by the `graphStyle.js`. As you remember from before, Cytoscape uses the `graphStyle.js` to render the style of a graph. One of the 😎 features of Cytoscape is that we can apply CSS rules to the graphs. We use different classes to style elements of the graph dynamically. The `graphStyle.style` object has some keys called 'selectors'. Those are used as CSS classes. For example, the `selector: node` is used to apply CSS rules on the graph's nodes, while the `selector: .faded` is used to reduce the opacity of the graph's elements.
 
-## How to edit a graph
+## How to use ASTo
 
-To aid the speed of development any action can either be performed by pressing a button or by a hotkey. Once the application is more mature I will focus on more user-friendly behavior and features.
+To aid the speed of development any action can either be performed by pressing a button or by a hotkey. Once the application is more mature I will focus on better user-friendly behavior and features.
 
-Currently, you can add nodes to the graph using the `add component` button.
+### ASTo's layout
+
+ASTo follows a traditional three-column architecture.
+
+1.  First column - Buttons
+1.  Second column - Graph container
+1.  Third column - Results bar and command console
+
+#### First Column - Buttons
+
+Buttons offer certain functions to manipulate the graph and perform analysis. Several buttons, such as the _Overview_ button or the _Show neighbor_ button are shared between the different modeling phases, each phase has certain unique buttons.
+
+1.  **add component** button: the ➕ icon is used to add new nodes to the graph. If you hover over the button you will be presented with a list of the node option in the current modeling phase you are in. Each newly created node will be added to the top left of the graph container (I am having some issues with the smart placement of nodes). If the node is _not_ created, there are probably some issues with the new node's id and the ids of the existing nodes in the graph. Each node must have a unique id in order to be added to the graph. The `addComponent.js` and `initialize.js` modules try to create a new id, but bugs may occur. If that happens, feel free to file an issue.
+1.  **add connection:** button: the next button is used to add edges between nodes. To add an edge you need to click on the _source_ node first, then on the _target_ node and then click the _connection_ button. The first clicked node is highlighted to blue. When you click on the second node, the color of your first selection is turned to orange and the newly selected node is turned blue. As a reminder _blue_ node ➞ _target_ and _orange_ node ➞ _source_. Once the _connection_ button is clicked, an edge with the corresponding relationship will be created. If the modeling language doesn't allow the connection between the nodes, an error will be displayed on the results bar.
+1.  **delete component** button: you can delete nodes and edges by selecting the element and clicking the ➖ icon. The same function can be performed with a keyboard shortcut, `cmd/ctrl + backspace`.
+1. **select component** button: you can highlight the selected class of nodes. All the other nodes in the graphs will be faded. Moreover, you can see the total number of the highlighted nodes in the bottom left corner of the graph.
 
 To **edit a node**, you can right click on it and a form will be created. When adding a node components, the attributes of the node concept based on the modeling language will be added as well. However, the values of the attributes will be empty.
-
-To **add an edge**, you need to click on the _source_ node first, then on the _target_ node and then click the `connection` button. An edge with the corresponding relationship will be created. If the modeling language doesn't allow the connection between the nodes, an error will be displayed.
 
 ## Generate graphs from `pcapng` files [Experimental feature]
 
 ASTo can generate graphs using `pcapng` files as an input. This option is only available from the implementation phase menu. t uses `tcpdump` to create a `txt` with the current timestamp and then uses the `txt` to create the `js` file of the graph. The `txt` file is created for debugging purposes and will be deprecated in later commits. The generated files are stored in the `graphs/implementation` directory. Tcpdump is installed by default on Unix based systems. If `tcpdump` is not installed in your system, you will get an error message.
 
-This feature is still experimental and has some issues.
+This feature is still experimental and has few issues.
 
-1. Depending on the `pcapng` file, the rendered graph might have some duplicate network connections. This is because the `txt` file holds information from incoming and outgoing traffic. That means that a source node will send data to a target node and the target node will send data back to the source node. That results in having the same connection twice but with opposing origins, something like this: `src -> trg` and `trg -> src`. I have some filtering mechanisms to prevent the duplicates but they are not perfect.
+1. Depending on the `pcapng` file, the rendered graph might have some duplicate network connections. This is because the `txt` file holds information from incoming and outgoing traffic. That means that a source node will send data to a target node and the target node will send data back to the source node. That results in having the same connection twice but with opposing origins, something like this: `src ➞ trg` and `trg ➞ src`. I have some filtering mechanisms to prevent the duplicates but they are not perfect.
 1. IPs that have more than one services running are rendered as separate nodes instead of a single node. That may be useful for some use case but is not compliant with the Apparatus framework. Apparatus uses the concept of 'application' to express services and software running on a device. The aim is to render every detected IP a device node and their services as application nodes.
 
 ## Performing security analysis
