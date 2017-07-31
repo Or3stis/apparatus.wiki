@@ -1,5 +1,5 @@
 1. [What is Apparatus?](https://github.com/Or3stis/apparatus/wiki#what-is-apparatus)
-1. [The Apparatus Framework it](https://github.com/Or3stis/apparatus/wiki#the-apparatus-framework)
+1. [The Apparatus Framework](https://github.com/Or3stis/apparatus/wiki#the-apparatus-framework)
 1. [The architecture of ASTo](https://github.com/Or3stis/apparatus/wiki#the-architecture-of-asto)
 1. [The src directory](https://github.com/Or3stis/apparatus/wiki#the-src-directory)
 1. [The graphs directory](https://github.com/Or3stis/apparatus/wiki#the-graphs-directory)
