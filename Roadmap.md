@@ -82,3 +82,4 @@ Improvements on the functionality of the tool.
 ## alpha release
 
 - [ ] move to a single page architecture
+- [ ] fix resize issues
