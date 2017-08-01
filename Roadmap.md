@@ -76,7 +76,7 @@ Improvements on the functionality of the tool.
 - [ ] improve the import pcapng module
 - [ ] add wiki url to help menu
 - [ ] loading indicator when running pcapng import
-- [ ] add common port services when creating application concepts with pcapng import
+- [x] add common port services when creating application concepts with pcapng import
 - [x] check if device IP exists when creating devices nodes with pcapng import
 
 ## alpha release
