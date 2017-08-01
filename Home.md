@@ -64,6 +64,7 @@ This feature is still experimental and has few issues.
 
 1. Depending on the `pcapng` file, the rendered graph might have some duplicate network connections. This is because the `txt` file holds information from incoming and outgoing traffic. That means that a source node will send data to a target node and the target node will send data back to the source node. That results in having the same connection twice but with opposing origins, something like this: `src ➞ trg` and `trg ➞ src`. I have some filtering mechanisms to prevent the duplicates but they are not perfect.
 1. IPs that have more than one services running are rendered as separate nodes instead of a single node. That may be useful for some use case but is not compliant with the Apparatus framework. Apparatus uses the concept of 'application' to express services and software running on a device. The aim is to render every detected IP a device node and their services as application nodes.
+1. ASTo used `commonPorts.js` to pair identified ports with common services. For example, port 80 is commonly associated with HTTP and port 22 with SSH. The `commonPorts.js` is still under development. If you find a wrongly identified port, please open an issue.
 
 ## Performing security analysis
 
