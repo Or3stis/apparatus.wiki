@@ -48,7 +48,7 @@ Improvements on the functionality of the tool.
 - [x] add implementation statecharts
 - [ ] add help window with metamodels
 - [x] add `clear` command in keyboard.js
-- [ ] add analysis option when clicking a node (highlight, delete)
+- [x] add analysis option when clicking a node (highlight, delete)
 - [x] focus on node edit form
 - [x] show/hide labels
 - [x] add specific types of edges
@@ -72,7 +72,7 @@ Improvements on the functionality of the tool.
 - [x] different layout options
 - [x] cross-platform keybindings
 - [x] highlight target node selection
-- [ ] remove node position when adding a node
+- [x] remove node position when adding a node
 - [ ] improve the import pcapng module
 - [ ] add wiki url to help menu
 - [ ] loading indicator when running pcapng import
