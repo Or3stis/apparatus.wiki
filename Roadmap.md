@@ -34,8 +34,6 @@ Improvements on the functionality of the tool.
 - [x] add graph setting to the config file
 - [x] fix the undo
 - [x] load/open function
-- [ ] option to restore original config file
-- [ ] security assistant
 - [x] make the metamodels into a module object
 - [x] add total number of nodes
 - [x] add individual  number of nodes
@@ -56,8 +54,7 @@ Improvements on the functionality of the tool.
 - [x] change between the phases
 - [ ] better file save functionality
 - [x] fix keybinding as external module
-- [ ] generate report
-- [ ] smart placement when adding new nodes
+- [x] smart placement when adding new nodes
 - [x] import from pcap-ng files
 - [x] load is not working
 - [x] button to show node id
@@ -83,3 +80,5 @@ Improvements on the functionality of the tool.
 
 - [ ] move to a single page architecture
 - [ ] fix resize issues
+- [ ] generate report
+- [ ] security assistant
