@@ -81,3 +81,4 @@ Improvements on the functionality of the tool.
 - [ ] fix resize issues
 - [ ] generate report
 - [ ] security assistant
+- [ ] add dynamic color themes
