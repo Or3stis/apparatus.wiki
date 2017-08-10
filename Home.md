@@ -53,6 +53,10 @@ Buttons offer certain functions to manipulate the graph and perform analysis. Se
 1.  **add connection:** button: the next button is used to add edges between nodes. To add an edge you need to click on the _source_ node first, then on the _target_ node and then click the _connection_ button. The first clicked node is highlighted to blue. When you click on the second node, the color of your first selection is turned to orange and the newly selected node is turned blue. As a reminder _blue_ node ➞ _target_ and _orange_ node ➞ _source_. Once the _connection_ button is clicked, an edge with the corresponding relationship will be created. If the modeling language doesn't allow the connection between the nodes, an error will be displayed on the results bar.
 1.  **delete component** button: you can delete nodes and edges by selecting the element and clicking the ➖ icon. The same function can be performed with a keyboard shortcut, `cmd/ctrl + backspace`.
 1. **select component** button: you can highlight the selected class of nodes. All the other nodes in the graphs will be faded. Moreover, you can see the total number of the highlighted nodes in the bottom left corner of the graph.
+1. **select module** button: the Apparatus Framework groups concepts that share a similar thematic context. For example, concepts that are used to express networking constructs such as _network connections_ or _devices_ belong to the _network module_. All the nodes that are part of the selected module are highlighted and their total number is shown in the bottom left corner of the graph. The **select module** button is only available during the _design_ and _implementation_ phases.
+1. **layout options** button: is used to apply different layout algorithms to on the graph. The layout algorithms are located in `/src/core/layout.js`.
+1. **show neighbors** button: highlights the connections of the selected node. The **show neighbors** option is also accessible when right-clicking on a node.
+1. **overview** button: returns a list of the number of node classification on the graph.
 
 To **edit a node**, you can right click on it and a form will be created. When adding a node components, the attributes of the node concept based on the modeling language will be added as well. However, the values of the attributes will be empty.
 
@@ -114,11 +118,6 @@ Types of Analysis
 * model different configurations of the system based on the used mechanisms
 * identified events can be used as alerts in system monitoring applications
 
-## Debugging ASTo
-
-The default behavior of the app (asking to load graphs) can be annoying
-when developing new features. To prevent that, you can uncomment the designated code inside the `/src/app.js` and comment everything above it. This disables the default behavior and instead loads a hard coded graph every time you reload the app.
-
 # The architecture of ASTo
 
 ASTo was designed with modularity and extendability in mind. Each module performs a specific function.
@@ -166,19 +165,23 @@ The core modules are scripts that are shared between the different engineering p
 
 The `/src/core/core.js` acts as the declaration module. Almost every other core module is imported by `core.js` and exported to the `/src/app.js`.
 
-#### `/src/core/design`
+### `/src/helpers` directory
 
-#### `/src/core/design-state`
+### `/src/phasesUI` directory
 
-#### `/src/core/implementation`
+### `/src/design`
 
-#### `/src/core/implementation-state`
+### `/src/design-state`
+
+### `/src/implementation`
+
+### `/src/implementation-state`
 
 ## The `/graphs` directory
 
 Here is the home of all our graphs. ASTo can render graphs that stored as `.js` or `.json` files. ASTo has four different directories for storing graphs. One for each engineering phase.
 
-If you check the `/src/app.js` file, you will the following code (it declares some information about the Cytoscape instant):
+If you check the `/src/helpers/cyOptions.js` file, you will the following code (it declares some information about the Cytoscape instant):
 ```
 let cy = cytoscape({
   container: document.getElementById('graph-container'),
@@ -188,7 +191,7 @@ let cy = cytoscape({
 })
 ```
 
-In the fourth line the `system.elements` extension points to the elements object in the rendered graph. That value must be consistent in both the `/src/app.js` and the loaded graph file. In your graphs, the `.elements` object stores all the information about the graph (nodes, edges, etc.)
+In the fourth line the `system.elements` extension points to the elements object in the rendered graph. That value must be consistent in both the `/src/helpers/cyOptions.js` and the loaded graph file. In your graphs, the `.elements` object stores all the information about the graph (nodes, edges, etc.)
 
 In the style field, we import the stylistic choices of our graph. To make ASTo more modular, the graphs style configuration is stored in the [config](https://github.com/Or3stis/apparatus/wiki#the-config-directory) directory. A cool feature of the tool (and of course cytoscape.js) is when a graph instance is stored, we also store its style choices. If you want you to share the graph with your friends, there is nothing stopping you (besides changing the style field to `graphStyle.style`.
 

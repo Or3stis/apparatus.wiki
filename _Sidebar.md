@@ -3,7 +3,6 @@
 1. [How to use ASTo](https://github.com/Or3stis/apparatus/wiki#how-to-use-asto)
 1. [Importing graphs from pcang files](https://github.com/Or3stis/apparatus/wiki#generate-graphs-from-pcapng-files-experimental-feature)
 1. [Doing security analysis](https://github.com/Or3stis/apparatus/wiki#doing-security-analysis)
-1. [Debugging ASTo](https://github.com/Or3stis/apparatus/wiki#debugging-asto)
 1. [The architecture of ASTo](https://github.com/Or3stis/apparatus/wiki#the-architecture-of-asto)
 1. [The src directory](https://github.com/Or3stis/apparatus/wiki#the-src-directory)
 1. [The graphs directory](https://github.com/Or3stis/apparatus/wiki#the-graphs-directory)
