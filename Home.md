@@ -57,6 +57,7 @@ Buttons offer certain functions to manipulate the graph and perform analysis. Se
 1. **layout options** button: is used to apply different layout algorithms to on the graph. The layout algorithms are located in `/src/core/layout.js`.
 1. **show neighbors** button: highlights the connections of the selected node. The **show neighbors** option is also accessible when right-clicking on a node.
 1. **overview** button: returns a list of the number of node classification on the graph.
+1. **model validation** button: is used to validate a model according to the metamodel of the phase. This function is useful for checking the correctiveness of imported models, since the add edge function disallows wrong connections.
 
 To **edit a node**, you can right click on it and a form will be created. When adding a node components, the attributes of the node concept based on the modeling language will be added as well. However, the values of the attributes will be empty.
 
