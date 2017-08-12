@@ -12,9 +12,9 @@ Apparatus is a security framework to facilitate security analysis in IoT systems
 
 A requirement to use ASTo is familiarity with the Apparatus framework. If you have the time and patience, the best way to understand the framework is to read some research papers that were written about it. However, you can always read this wiki.
 
-1. [Apparatus: Reasoning About Security Requirements in the Internet of Things](http://link.springer.com/chapter/10.1007/978-3-319-39564-7_21)
-1. [ASTo: A Tool for Security Analysis of IoT Systems](http://www.panaousis.com/papers/mavropoulos2017asto.pdf)
-1. [A Conceptual Model to Support Security Analysis in the Internet of Things](https://www.panaousis.com/papers/mavropoulos2017conceptual.pdf)
+1. [Apparatus: Reasoning About Security Requirements in the Internet of Things](https://www.researchgate.net/publication/303823220_Apparatus_Reasoning_About_Security_Requirements_in_the_Internet_of_Things)
+1. [ASTo: A Tool for Security Analysis of IoT Systems](https://www.researchgate.net/publication/318126697_ASTo_A_tool_for_security_analysis_of_IoT_systems)
+1. [A Conceptual Model to Support Security Analysis in the Internet of Things](https://www.researchgate.net/publication/318240418_A_conceptual_model_to_support_security_analysis_in_the_internet_of_things)
 
 ### Apparatus in a nutshell
 
