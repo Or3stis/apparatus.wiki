@@ -38,7 +38,7 @@ Improvements on the functionality of the tool.
 - [x] add total number of nodes
 - [x] add individual  number of nodes
 - [x] add different background in the graph
-- [ ] vulnerability identification from cve database
+- [x] vulnerability identification from cve database
 - [x] change console color on focus
 - [x] save file in every action
 - [x] add nodes using a template
