@@ -63,7 +63,7 @@ Improvements on the functionality of the tool.
 - [x] change buttons to icons
 - [x] move total inside the graph
 - [x] save as hotkey
-- [ ] add edge hotkey
+- [x] add edge hotkey
 - [x] improve output on Overview.js
 - [x] option for new file
 - [x] different layout options
