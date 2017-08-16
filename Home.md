@@ -60,6 +60,9 @@ _keyBinding_: macOs: `cmd + backspace`, Linux/Windows: `ctrl + backspace`.
 1. **show neighbors** button: highlights the connections of the selected node. The **show neighbors** option is also accessible when right-clicking on a node.
 1. **overview** button: returns a list of the number of node classification on the graph.
 1. **model validation** button: is used to validate a model according to the metamodel of the phase. This function is useful for checking the correctiveness of imported models, since the add edge function disallows wrong connections.
+1. **save model** button: once pressed it will display a native save dialog. You can select the location of the saved file as well as its name. The file will be saved with `.json` extension.    
+_keyBinding_: macOs: `cmd + shift + s`, Linux/Windows: `ctrl + shift + s`.
+1. **home** button: once click it navigate you back to home menu (phase selection). When you hover over the `home` icon it will display a message `save first`. ASTo does not monitor the state of your model, so it cannot prompt to save on exit as you would expect from other applications. That feature will be implemented in the [alpha](https://github.com/Or3stis/apparatus/wiki/Roadmap) version.
 
 To **edit a node**, you can right click on it and a form will be created. When adding a node components, the attributes of the node concept based on the modeling language will be added as well. However, the values of the attributes will be empty.
 

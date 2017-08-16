@@ -52,7 +52,6 @@ Improvements on the functionality of the tool.
 - [x] add specific types of edges
 - [x] disallow wrong edges
 - [x] change between the phases
-- [ ] better file save functionality
 - [x] fix keybinding as external module
 - [x] smart placement when adding new nodes
 - [x] import from pcap-ng files
@@ -79,6 +78,7 @@ Improvements on the functionality of the tool.
 
 - [ ] move to a single page architecture
 - [ ] fix resize issues
+- [ ] detect changes in the model to prompt for save
 - [ ] generate report
 - [ ] security assistant
 - [ ] add dynamic color themes
