@@ -81,4 +81,4 @@ Improvements on the functionality of the tool.
 - [ ] detect changes in the model to prompt for save
 - [ ] generate report
 - [ ] security assistant
-- [ ] add dynamic color themes
+- [x] add dynamic color themes
