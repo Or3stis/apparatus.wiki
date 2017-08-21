@@ -37,6 +37,10 @@ Some of the features of ASTo have not been published yet, but I will try to add 
 
 To aid the speed of development any action can either be performed by pressing a button or by a hotkey. Once the application is more mature I will focus on better user-friendly behavior and features.
 
+## Color themes
+
+ASTo supports a light and a dark color theme. The colors themes are based on Atom's [One Dark](https://github.com/atom/one-dark-syntax) and [One Light](https://github.com/atom/one-light-syntax). You can switch between the themes by typing `toggle` in ASTo's console (bottom right corner, cmd/ctrl + l). To make the change persistent between startups you need to modify the `config.colorTheme` variable in the `./config/config.js` file. The value can either be `dark` or `light`.
+
 ### ASTo's layout
 
 ASTo follows a traditional three-column architecture.
