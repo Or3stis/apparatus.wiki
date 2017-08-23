@@ -44,7 +44,7 @@ Improvements on the functionality of the tool.
 - [x] add nodes using a template
 - [x] add design statecharts
 - [x] add implementation statecharts
-- [ ] add help window with metamodels
+- [x] add help window with metamodels
 - [x] add `clear` command in keyboard.js
 - [x] add analysis option when clicking a node (highlight, delete)
 - [x] focus on node edit form
