@@ -29,7 +29,17 @@ Each phase has different concepts and rules on how those concepts interact with 
 
 The Apparatus Framework uses a graph-based front-end representation of models. We leverage powerful graph based algorithms for a variety of analysis tasks.
 
-TODO: add the metamodels of the language
+Figure 1. Design phase metamodel
+![](https://raw.githubusercontent.com/Or3stis/apparatus/master/metamodels/dgn-model.png)
+
+Figure 2. Design State phase metamodel
+![](https://raw.githubusercontent.com/Or3stis/apparatus/master/metamodels/dgn-state-model.png)
+
+Figure 3. Implementation phase metamodel
+![](https://raw.githubusercontent.com/Or3stis/apparatus/master/metamodels/imp-model.png)
+
+Figure 4. Implementation State phase metamodel
+![](https://raw.githubusercontent.com/Or3stis/apparatus/master/metamodels/imp-state-model.png)
 
 Some of the features of ASTo have not been published yet, but I will try to add them as documentation here.
 
