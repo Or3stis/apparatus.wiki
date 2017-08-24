@@ -69,7 +69,6 @@ Improvements on the functionality of the tool.
 - [x] cross-platform keybindings
 - [x] highlight target node selection
 - [x] remove node position when adding a node
-- [ ] improve the import pcapng module
 - [x] add wiki url to help menu
 - [x] add common port services when creating application concepts with pcapng import
 - [x] check if device IP exists when creating devices nodes with pcapng import
@@ -78,7 +77,9 @@ Improvements on the functionality of the tool.
 
 - [ ] move to a single page architecture
 - [ ] fix resize issues
+- [ ] improve the import pcapng module
 - [ ] detect changes in the model to prompt for save
 - [ ] generate report
+- [ ] configure webpack
 - [ ] security assistant
 - [x] add dynamic color themes
