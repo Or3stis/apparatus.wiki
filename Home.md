@@ -25,11 +25,11 @@ The Apparatus Framework provides a modeling language and analysis procedures for
 1. implementation phase (model the implemented system) [low-level concepts]
 1. implementation phase state (model the different states of a system)
 
-Each phase has different concepts and rules on how those concepts interact with each other. The concepts of each phase are defined via UML class diagrams that in turn define the metamodels of Apparatus. The metamodels are translated into schemas that ASTo uses to validate modules.
+Each phase has different concepts and rules on how those concepts interact with each other. The concepts of each phase are defined via UML class diagrams that in turn define the metamodels of Apparatus. The metamodels are translated into schemas that ASTo uses to validate modules. To access each phases metamodel, you can type `metamodel` in the ASTo's command console (bottom right corner, cmd/ctrl + l).
 
 The Apparatus Framework uses a graph-based front-end representation of models. We leverage powerful graph based algorithms for a variety of analysis tasks.
 
-Figure 1. Design phase metamodel
+<!-- Figure 1. Design phase metamodel
 ![](https://raw.githubusercontent.com/Or3stis/apparatus/master/metamodels/dgn-model.png)
 
 Figure 2. Design State phase metamodel
@@ -39,7 +39,7 @@ Figure 3. Implementation phase metamodel
 ![](https://raw.githubusercontent.com/Or3stis/apparatus/master/metamodels/imp-model.png)
 
 Figure 4. Implementation State phase metamodel
-![](https://raw.githubusercontent.com/Or3stis/apparatus/master/metamodels/imp-state-model.png)
+![](https://raw.githubusercontent.com/Or3stis/apparatus/master/metamodels/imp-state-model.png) -->
 
 Some of the features of ASTo have not been published yet, but I will try to add them as documentation here.
 
