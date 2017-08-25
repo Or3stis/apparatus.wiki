@@ -85,3 +85,8 @@ Improvements on the functionality of the tool.
 - [ ] add model transformation rules
 - [ ] security assistant
 - [x] add dynamic color themes
+
+## beta release
+
+- [ ] autocompletion in the console
+- [ ] build step to produce binaries
