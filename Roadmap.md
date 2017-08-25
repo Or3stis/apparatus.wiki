@@ -81,5 +81,6 @@ Improvements on the functionality of the tool.
 - [ ] detect changes in the model to prompt for save
 - [ ] generate report
 - [ ] configure webpack
+- [ ] add model transformation rules
 - [ ] security assistant
 - [x] add dynamic color themes
