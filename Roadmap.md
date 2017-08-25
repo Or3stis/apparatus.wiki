@@ -77,6 +77,7 @@ Improvements on the functionality of the tool.
 
 - [ ] move to a single page architecture
 - [ ] fix resize issues
+- [ ] move core to phase specific modules
 - [ ] improve the import pcapng module
 - [ ] detect changes in the model to prompt for save
 - [ ] generate report
