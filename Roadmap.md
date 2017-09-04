@@ -75,9 +75,9 @@ Improvements on the functionality of the tool.
 
 ## alpha release
 
-- [ ] move to a single page architecture
+- [x] move to a single page architecture
 - [ ] fix resize issues
-- [ ] move core to core functions and core buttons
+- [x] move core to core functions and core buttons
 - [ ] improve the import pcapng module
 - [ ] detect changes in the model to prompt for save
 - [ ] generate report
