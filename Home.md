@@ -71,7 +71,6 @@ _keyBinding_: macOs: `cmd + backspace`, Linux/Windows: `ctrl + backspace`.
 1. **select component** button: you can highlight the selected class of nodes. All the other nodes in the graphs will be faded. Moreover, you can see the total number of the highlighted nodes in the bottom left corner of the graph.
 1. **select module** button: the Apparatus Framework groups concepts that share a similar thematic context. For example, concepts that are used to express networking constructs such as _network connections_ or _devices_ belong to the _network module_. All the nodes that are part of the selected module are highlighted and their total number is shown in the bottom left corner of the graph. The **select module** button is only available during the _design_ and _implementation_ phases.
 1. **layout options** button: is used to apply different layout algorithms to on the graph. The layout algorithms are located in `/src/core/layout.js`.
-1. **show neighbors** button: highlights the connections of the selected node. The **show neighbors** option is also accessible when right-clicking on a node.
 1. **overview** button: returns a list of the number of node classification on the graph.
 1. **model validation** button: is used to validate a model according to the metamodel of the phase. This function is useful for checking the correctiveness of imported models, since the add edge function disallows wrong connections.
 1. **save model** button: once pressed it will display a native save dialog. You can select the location of the saved file as well as its name. The file will be saved with `.json` extension.    
@@ -88,15 +87,13 @@ This feature is still experimental and has few issues.
 
 1. Depending on the `pcapng` file, the rendered graph might have some duplicate network connections. This is because the `txt` file holds information from incoming and outgoing traffic. That means that a source node will send data to a target node and the target node will send data back to the source node. That results in having the same connection twice but with opposing origins, something like this: `src ➞ trg` and `trg ➞ src`. I have some filtering mechanisms to prevent the duplicates but they are not perfect.
 1. IPs that have more than one services running are rendered as separate nodes instead of a single node. That may be useful for some use case but is not compliant with the Apparatus framework. Apparatus uses the concept of 'application' to express services and software running on a device. The aim is to render every detected IP a device node and their services as application nodes.
-1. ASTo used `commonPorts.js` to pair identified ports with common services. For example, port 80 is commonly associated with HTTP and port 22 with SSH. The `commonPorts.js` is still under development. If you find a wrongly identified port, please open an issue.
+1. ASTo uses `commonPorts.js` to pair identified ports with common services. For example, port 80 is commonly associated with HTTP and port 22 with SSH. The `commonPorts.js` is still under development. If you find a wrongly identified port, please open an issue.
 
 ## Performing security analysis
 
 ### Using the console
 
-ASTo has a command line console available on the bottom right corner of the app. The console was implemented to enable a text based interface to the models. You gain focus on the console by pressing the keybinding <meta> + l. If you type `help` or `options`, it will display a list of keywords that can be used.
-
-Currently, the function of the console is somewhat limited, but more features will be added.
+ASTo has a command line console available on the bottom right corner of the app. The console was implemented to enable a text based interface to the models. You gain focus on the console by pressing the keybinding <meta> + l. If you type `help`, it will display a list of keywords that can be used.
 
 The most important feature of the console is the search function. You can type any keyword that is included in the model, and the corresponding nodes will be highlighted. For example, if you type `device`, all the nodes that have the keyword 'device' will be highlighted. You can search both the attributes of the nodes and their key values.
 
@@ -155,7 +152,7 @@ Each phase has its own `.html` file where its graphical interface is declared.
 
 Inside the `/src` directory you will also notice separate directories for each engineering phase. This is where things start to get interesting 😏. The `core` directory holds all the global modules. The other directories hold the phase-specific modules for each analysis phase (design, design-state, implementation, implementation-state) supported by Apparatus.
 
-The `/scr/app.js` is the main module of ASTo. ASTo has a modular approach. You will see very little logic inside the `app.js`. The majority of the app's logic is imported from external modules in the `initialize.js`.
+The `/scr/index.js` is the main module of ASTo. ASTo has a modular approach. You will see very little logic inside the `index.js`. The majority of the app's logic is imported from external modules in the `initialize.js`.
 
 `initialize.js` is responsible for importing the logic of the app from the other modules.
 
@@ -182,8 +179,6 @@ Another thing you will notice is that there are some unique modules in each engi
 ### `/src/core` directory modules
 
 The core modules are scripts that are shared between the different engineering phases. Each module functionality is pretty self-explanatory by the title of the module. However, if there is any confusion, each module has documentation inside its code.
-
-The `/src/core/core.js` acts as the declaration module. Almost every other core module is imported by `core.js` and exported to the `/src/app.js`.
 
 ### `/src/helpers` directory
 
@@ -215,6 +210,6 @@ In the fourth line the `system.elements` extension points to the elements object
 
 In the style field, we import the stylistic choices of our graph. To make ASTo more modular, the graphs style configuration is stored in the [config](https://github.com/Or3stis/apparatus/wiki#the-config-directory) directory. A cool feature of the tool (and of course cytoscape.js) is when a graph instance is stored, we also store its style choices. If you want you to share the graph with your friends, there is nothing stopping you (besides changing the style field to `graphStyle.style`.
 
-## The `/config` directory
+## The `/settings` directory
 
-The `config` is the home of GUI configuration files. If you want to change something in the appearance of ASTo, this is the directory to do it. Currently, the configuration files are to the color options of the app. Once the development of the app is more stable, I will introduce some options to configure its elements. The `config.js` holds the color values of the GUI (in the future the values will be dynamically loaded to the CSS as well) and the color values of the graph. `config.js` is imported by the `graphStyle.js`. As you remember from before, Cytoscape uses the `graphStyle.js` to render the style of a graph. One of the 😎 features of Cytoscape is that we can apply CSS rules to the graphs. We use different classes to style elements of the graph dynamically. The `graphStyle.style` object has some keys called 'selectors'. Those are used as CSS classes. For example, the `selector: node` is used to apply CSS rules on the graph's nodes, while the `selector: .faded` is used to reduce the opacity of the graph's elements.
+The `settings` is the home of GUI configuration files. If you want to change something in the appearance of ASTo, this is the directory to do it. Currently, the configuration files are to the color options of the app. Once the development of the app is more stable, I will introduce some options to configure its elements. The `config.js` holds the color values of the GUI (in the future the values will be dynamically loaded to the CSS as well) and the color values of the graph. `config.js` is imported by the `graphStyle.js`. As you remember from before, Cytoscape uses the `graphStyle.js` to render the style of a graph. One of the 😎 features of Cytoscape is that we can apply CSS rules to the graphs. We use different classes to style elements of the graph dynamically. The `graphStyle.style` object has some keys called 'selectors'. Those are used as CSS classes. For example, the `selector: node` is used to apply CSS rules on the graph's nodes, while the `selector: .faded` is used to reduce the opacity of the graph's elements.

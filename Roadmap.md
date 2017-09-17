@@ -81,7 +81,7 @@ Improvements on the functionality of the tool.
 - [ ] improve the import pcapng module
 - [ ] detect changes in the model to prompt for save
 - [ ] generate report
-- [ ] configure webpack
+- [ ] configure electron-compile
 - [ ] add model transformation rules
 - [ ] security assistant
 - [x] add dynamic color themes
