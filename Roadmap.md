@@ -81,12 +81,14 @@ Improvements on the functionality of the tool.
 - [ ] improve the import pcapng module
 - [ ] detect changes in the model to prompt for save
 - [ ] generate report
-- [ ] configure electron-compile
 - [ ] add model transformation rules
 - [ ] security assistant
 - [x] add dynamic color themes
+- [ ] add expose option to graphs to show the information on all the nodes
 
 ## beta release
 
+- [ ] configure electron-compile
+- [ ] design an app icon
 - [ ] autocompletion in the console
 - [ ] build step to produce binaries
