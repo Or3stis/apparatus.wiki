@@ -84,7 +84,7 @@ Improvements on the functionality of the tool.
 - [ ] add model transformation rules
 - [ ] security assistant
 - [x] add dynamic color themes
-- [ ] add expose option to graphs to show the information on all the nodes
+- [x] add expose option to graphs to show the information on all the nodes
 
 ## beta release
 
