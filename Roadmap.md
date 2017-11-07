@@ -77,6 +77,7 @@ Improvements on the functionality of the tool.
 
 - [x] move to a single page architecture
 - [ ] fix resize issues
+- [x] use electron dialog when prompting for module operations
 - [x] move core to core functions and core buttons
 - [ ] improve the import pcapng module
 - [ ] detect changes in the model to prompt for save
