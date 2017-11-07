@@ -108,12 +108,6 @@ Types of Analysis
 * develop high-level security policy
 * model access control tokens
 
-### Design phase state (model the idea of a system different states)
-
-Types of Analysis
-* model different configurations of a system based on detected events
-* identified events can be used as alerts in system monitoring applications
-
 ### Implementation phase (model the implemented system)
 
 Types of Analysis
@@ -128,11 +122,11 @@ Types of Analysis
 * simulate penetration tests
 * model access control tokens
 
-### Implementation phase state (model the different states of a system)
+### State diagrams (model the different states of a system)
 
 Types of Analysis
 * model different configurations of a system based on detected events
-* model different configurations of the system based on the used mechanisms
+* model different configurations of the system based on the security mechanisms
 * identified events can be used as alerts in system monitoring applications
 
 # The architecture of ASTo
@@ -176,25 +170,7 @@ As mentioned before, Apparatus supports analysis in several phases. Each phase i
 
 Another thing you will notice is that there are some unique modules in each engineering phase. Those modules are used for specific analysis function that can only be made in that particular phase. For example in the `/implementation` you will find a script named `findVuln.js`. This script parses the attributes of the graph to create a list of keywords that can be used to search for known vulnerabilities in vulnerabilities databases.
 
-### `/src/core` directory modules
-
-The core modules are scripts that are shared between the different engineering phases. Each module functionality is pretty self-explanatory by the title of the module. However, if there is any confusion, each module has documentation inside its code.
-
-### `/src/helpers` directory
-
-### `/src/phasesUI` directory
-
-### `/src/design`
-
-### `/src/design-state`
-
-### `/src/implementation`
-
-### `/src/implementation-state`
-
-## The `/graphs` directory
-
-Here is the home of all our graphs. ASTo can render graphs that stored as `.js` or `.json` files. ASTo has four different directories for storing graphs. One for each engineering phase.
+ASTo can render graphs that stored as `.js` or `.json` files. ASTo has four different directories for storing graphs. One for each engineering phase.
 
 If you check the `/src/helpers/cyOptions.js` file, you will the following code (it declares some information about the Cytoscape instant):
 ```
