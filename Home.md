@@ -135,14 +135,13 @@ ASTo was designed with modularity and extendability in mind. Each module perform
 
 As with any Electron application, the first file that is being executed is the `main.js`. The `main.js` renders the `index.html` which is used as the home page of the app, so we can navigate to the different development phases.
 
-Each phase has its own `.html` file where its graphical interface is declared.
+Each phase has its own `.js` file where its graphical interface is dynamically generated. The files are stored in the `app/src/phaseUi` directory.
 
-1. Design phase -> `design.html`
-2. Design state phase -> `design-state.html`
-3. Implementation phase -> `implementation.html`
-4. Implementation state phase -> `implementation-state.html`
+1. Design phase -> `dgnUI.js`
+3. Implementation phase -> `impUI.js`
+4. State diagrams -> `stateUI.js`
 
-## The `src` directory
+## The `app/src` directory
 
 Inside the `/src` directory you will also notice separate directories for each engineering phase. This is where things start to get interesting 😏. The `core` directory holds all the global modules. The other directories hold the phase-specific modules for each analysis phase (design, design-state, implementation, implementation-state) supported by Apparatus.
 
@@ -152,11 +151,14 @@ The `/scr/index.js` is the main module of ASTo. ASTo has a modular approach. You
 
 Inside the `initialize.js`, you will spot a `test` button. Most of the time, there will be no code inside it. I mostly use it to try new functions.
 
-The other function of the `/src/initialize.js` is to define the behavior of the app when the user interacts with the graph. There 3 types of direct interaction with the graph.
+The other function of the `/src/initialize.js` is to define the behavior of the app when the user interacts with the graph. There 6 types of direct interactions (or tapping) with the graph.
 
-1.  "tapping" on a node.
-1.  "tapping" on an edge.
-1.  "tapping" on the stage (background).
+1.  clicking on a node.
+1.  right-clicking on a node.
+1.  clicking on an edge.
+1.  right-clicking on an edge (only during in state diagrams).
+1.  clicking on the stage (background).
+1.  right-clicking on the stage (background).
 
 To capture those events, we use the [cytoscape.js](http://js.cytoscape.org) `.on` method with the `tap` argument. In the ASTo's code, you will see:
 
@@ -166,11 +168,11 @@ cy.on('tap', 'node', selection => {
 }
 ```
 
-As mentioned before, Apparatus supports analysis in several phases. Each phase is expressed by a different metamodel (predefined concepts). The metamodels have different concepts (and attributes) and rules (how concepts interact with other concepts). The rules and the concepts are defined in a schema file. The schema file names follow a simple convention, `<phase>Schema.js`. The schema files are used to validate user created models. If you need to validate a model you created you can click the `module validation` button. That button runs the `<phase>ModuleValidation.js` script of the phase you are currently analyzing. This is a manual process for now 😭. I plan to code it as a background process, once I figure a CPU friendly way to do it.
+As mentioned before, Apparatus supports analysis in several phases. Each phase is expressed by a different metamodel (predefined concepts). The metamodels have different concepts (and attributes) and rules (how concepts interact with other concepts). The rules and the concepts are defined in a schema file. The schema file names follow a simple convention, `<phase>Schema.js`. The schema files are used to validate user created models. If you need to validate a model you created you can click the `module validation` button. That button runs the `<phase>ModuleValidation.js` script of the phase you are currently analyzing. This is useful when importing graphs. During graph editing ASTo will disallow wrong connections based on the metamodel of each phase.
 
-Another thing you will notice is that there are some unique modules in each engineering phase. Those modules are used for specific analysis function that can only be made in that particular phase. For example in the `/implementation` you will find a script named `findVuln.js`. This script parses the attributes of the graph to create a list of keywords that can be used to search for known vulnerabilities in vulnerabilities databases.
+Another thing you will notice is that there are some unique modules in each engineering phase. Those modules are used for specific analysis function that can only be made in that particular phase. For example in the `src/imp` directory, you will find a script named `findVuln.js`. This script parses the attributes of the graph to create a list of keywords and then uses that list to search for known vulnerabilities in vulnerabilities databases.
 
-ASTo can render graphs that stored as `.js` or `.json` files. ASTo has four different directories for storing graphs. One for each engineering phase.
+ASTo can render graphs that stored as `.js` or `.json` files.
 
 If you check the `/src/helpers/cyOptions.js` file, you will the following code (it declares some information about the Cytoscape instant):
 ```
