@@ -79,8 +79,8 @@ Improvements on the functionality of the tool.
 - [ ] fix resize issues
 - [x] use electron dialog when prompting for module operations
 - [x] move core to core functions and core buttons
-- [ ] improve the import pcapng module
-- [ ] detect changes in the model to prompt for save
+- [x] improve the import pcapng module
+- [x] detect changes in the model to prompt for save
 - [ ] generate report
 - [ ] add model transformation rules
 - [ ] security assistant
