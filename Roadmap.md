@@ -82,7 +82,7 @@ Improvements on the functionality of the tool.
 - [x] improve the import pcapng module
 - [x] detect changes in the model to prompt for save
 - [ ] generate report
-- [ ] add model transformation rules
+- [x] add model transformation rules
 - [ ] security assistant
 - [x] add dynamic color themes
 - [x] add expose option to graphs to show the information on all the nodes
