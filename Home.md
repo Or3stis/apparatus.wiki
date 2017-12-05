@@ -21,9 +21,8 @@ A requirement to use ASTo is familiarity with the Apparatus framework. If you ha
 The Apparatus Framework provides a modeling language and analysis procedures for an IoT system during the following phases:
 
 1. design phase (model the idea of a system) [high-level concepts]
-1. design phase state (model the idea of a system different states)
 1. implementation phase (model the implemented system) [low-level concepts]
-1. implementation phase state (model the different states of a system)
+1. state diagrams (model the different states of a system)
 
 Each phase has different concepts and rules on how those concepts interact with each other. The concepts of each phase are defined via UML class diagrams that in turn define the metamodels of Apparatus. The metamodels are translated into schemas that ASTo uses to validate modules. To access each phases metamodel, you can type `metamodel` in the ASTo's command console (bottom right corner, cmd/ctrl + l).
 
@@ -57,7 +56,7 @@ ASTo follows a traditional three-column architecture.
 
 1.  First column - Buttons
 1.  Second column - Graph container
-1.  Third column - Results bar and command console
+1.  Third column - Message area and command console
 
 #### First Column - Buttons
 
@@ -69,13 +68,18 @@ _keyBinding_: macOs: `cmd + e`, Linux/Windows: `ctrl + e`
 1.  **delete component** button: you can delete nodes and edges by selecting the element and clicking the ➖ icon.   
 _keyBinding_: macOs: `cmd + backspace`, Linux/Windows: `ctrl + backspace`.
 1. **select component** button: you can highlight the selected class of nodes. All the other nodes in the graphs will be faded. Moreover, you can see the total number of the highlighted nodes in the bottom left corner of the graph.
-1. **select module** button: the Apparatus Framework groups concepts that share a similar thematic context. For example, concepts that are used to express networking constructs such as _network connections_ or _devices_ belong to the _network module_. All the nodes that are part of the selected module are highlighted and their total number is shown in the bottom left corner of the graph. The **select module** button is only available during the _design_ and _implementation_ phases.
+1. **select module** button: the Apparatus Framework groups concepts that share a similar thematic context. For example, concepts that are used to express networking constructs such as _network connections_ or _devices_ belong to the _network module_. All the nodes that are part of the selected module are highlighted and their total number is shown in the bottom left corner of the graph.
 1. **layout options** button: is used to apply different layout algorithms to on the graph. The layout algorithms are located in `/src/core/layout.js`.
-1. **overview** button: returns a list of the number of node classification on the graph.
+1. **threat validation** button: checks whether the identified threats are mitigated by constraint.
 1. **model validation** button: is used to validate a model according to the metamodel of the phase. This function is useful for checking the correctiveness of imported models, since the add edge function disallows wrong connections.
+1.  **transform model** button: transform the current model to a model of the other engineering phase.
 1. **save model** button: once pressed it will display a native save dialog. You can select the location of the saved file as well as its name. The file will be saved with `.json` extension.    
 _keyBinding_: macOs: `cmd + shift + s`, Linux/Windows: `ctrl + shift + s`.
-1. **home** button: once click it navigate you back to home menu (phase selection). When you hover over the `home` icon it will display a message `save first`. ASTo does not monitor the state of your model, so it cannot prompt to save on exit as you would expect from other applications. That feature will be implemented in the [alpha](https://github.com/Or3stis/apparatus/wiki/Roadmap) version.
+1. **home** button: once click it navigate you back to home menu (phase selection).
+
+Only available during the implementation phase:
+1. **vulnerability validation** button: checks whether vulnerabilities are mitigated by a mechanism.
+1.  **vulnerability identification** button:
 
 To **edit a node**, you can right click on it and a form will be created. When adding a node components, the attributes of the node concept based on the modeling language will be added as well. However, the values of the attributes will be empty.
 
